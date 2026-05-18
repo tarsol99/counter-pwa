@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#131313">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Lift Counter">
+  <meta name="format-detection" content="telephone=no">
+  <title>Lift Counter</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section class="panel">
+      <header class="topbar">
+        <div class="title-block">
+          <p class="eyebrow">Workout Counter</p>
+          <label class="name-field">
+            <span class="sr-only">カウンター名</span>
+            <input id="counterName" type="text" maxlength="24" placeholder="カウンター名">
+          </label>
+        </div>
+        <div class="header-actions">
+          <label class="theme-select">
+            <span>Quick Theme</span>
+            <select id="themePicker" aria-label="クイックテーマ選択"></select>
+          </label>
+          <div class="header-button-row">
+            <button id="designToggle" class="ghost-button" type="button">Design</button>
+            <button id="screenLockButton" class="ghost-button lock-toggle" type="button" aria-pressed="false">画面固定 Off</button>
+          </div>
+        </div>
+      </header>
+
+      <section class="counter-stage" aria-live="polite">
+        <div class="stage-meta">
+          <div class="metric-chip">
+            <span class="metric-label">Set</span>
+            <strong id="setValue">1</strong>
+          </div>
+          <div class="metric-chip">
+            <span class="metric-label">Rest</span>
+            <strong id="timerValue">01:00</strong>
+          </div>
+        </div>
+        <p class="count-caption">Current Count</p>
+        <div id="countValue" class="count-value">0</div>
+        <button id="nextSetButton" class="next-set-button" type="button">Complete Set</button>
+      </section>
+
+      <section class="controls" aria-label="カウンター操作">
+        <button class="count-button decrement" type="button" data-action="decrement" aria-label="1減らす">
+          <span>-</span>
+        </button>
+        <button class="count-button increment" type="button" data-action="increment" aria-label="1増やす">
+          <span>+</span>
+        </button>
+      </section>
+
+      <section class="dashboard-grid" aria-label="ワークアウト補助機能">
+        <article class="dashboard-card">
+          <div class="card-head">
+            <div>
+              <p class="card-label">Sets</p>
+              <h2 class="card-title">セット数</h2>
+            </div>
+            <button id="resetSetsButton" class="mini-button" type="button">Reset</button>
+          </div>
+          <div class="set-controls">
+            <button class="small-circle" type="button" data-set-action="decrement" aria-label="セットを減らす">-</button>
+            <div class="set-display">
+              <span class="set-number" id="setValueLarge">1</span>
+              <span class="set-subtext">current set</span>
+            </div>
+            <button class="small-circle accent" type="button" data-set-action="increment" aria-label="セットを増やす">+</button>
+          </div>
+        </article>
+
+        <article class="dashboard-card">
+          <div class="card-head">
+            <div>
+              <p class="card-label">Rest Timer</p>
+              <h2 class="card-title">休憩タイマー</h2>
+            </div>
+            <button id="timerResetButton" class="mini-button" type="button">Reset</button>
+          </div>
+          <div class="timer-display" id="timerDisplay">01:00</div>
+          <div class="timer-presets" id="timerPresets">
+            <button class="preset-chip" type="button" data-duration="30">30s</button>
+            <button class="preset-chip is-active" type="button" data-duration="60">60s</button>
+            <button class="preset-chip" type="button" data-duration="90">90s</button>
+          </div>
+          <div class="timer-controls">
+            <button id="timerStartButton" class="secondary-button" type="button">Start</button>
+            <button id="timerPauseButton" class="secondary-button" type="button">Pause</button>
+          </div>
+        </article>
+      </section>
+
+      <section class="history-section" aria-labelledby="historyTitle">
+        <div class="card-head">
+          <div>
+            <p class="card-label">History</p>
+            <h2 id="historyTitle" class="card-title">履歴</h2>
+          </div>
+          <button id="clearHistoryButton" class="mini-button" type="button">Clear</button>
+        </div>
+        <div id="historyList" class="history-list"></div>
+      </section>
+
+      <footer class="footer-bar">
+        <div class="footer-actions">
+          <button id="resetButton" class="reset-button" type="button">Reset Count</button>
+        </div>
+        <p id="saveStatus" class="save-status">自動保存オン</p>
+      </footer>
+    </section>
+  </main>
+
+  <aside id="designDrawer" class="design-drawer" aria-hidden="true">
+    <div class="design-sheet">
+      <div class="sheet-head">
+        <div>
+          <p class="card-label">Design</p>
+          <h2 class="card-title">デザインを選ぶ</h2>
+        </div>
+        <button id="closeDesignButton" class="ghost-button" type="button">Close</button>
+      </div>
+      <div id="categoryTabs" class="category-tabs"></div>
+      <div id="themeGrid" class="theme-grid"></div>
+    </div>
+  </aside>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

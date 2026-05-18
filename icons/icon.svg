@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#242428"/>
+      <stop offset="100%" stop-color="#09090b"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffd1be"/>
+      <stop offset="100%" stop-color="#ff9c73"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="128" fill="url(#bg)"/>
+  <rect x="64" y="64" width="384" height="384" rx="108" fill="#19191d" stroke="rgba(255,255,255,0.1)"/>
+  <circle cx="178" cy="360" r="62" fill="#2a2a2f"/>
+  <circle cx="334" cy="360" r="62" fill="url(#accent)"/>
+  <rect x="140" y="182" width="232" height="92" rx="28" fill="#101013"/>
+  <text x="256" y="246" text-anchor="middle" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="88" font-weight="700" fill="#f5f7fb">12</text>
+  <text x="178" y="382" text-anchor="middle" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="72" font-weight="700" fill="#f5f7fb">-</text>
+  <text x="334" y="384" text-anchor="middle" font-family="Avenir Next, Helvetica Neue, Arial, sans-serif" font-size="64" font-weight="700" fill="#18181b">+</text>
+</svg>
